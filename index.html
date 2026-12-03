@@ -1,0 +1,91 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="description" content="Track congressional votes, campaign funding, and political positions.">
+  <title>CivicLedger — Congress, explained</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700&family=Libre+Franklin:wght@700;800&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="styles.css">
+</head>
+<body>
+  <header class="topbar">
+    <a class="brand" href="#" aria-label="CivicLedger home">
+      <span class="brand-mark"><span></span><span></span><span></span></span>
+      <span>CIVIC<span>LEDGER</span></span>
+    </a>
+    <nav aria-label="Main navigation">
+      <a class="active" href="#dashboard">Dashboard</a>
+      <a href="#members">Members</a>
+      <a href="#votes">Votes</a>
+      <a href="#funding">Funding</a>
+    </nav>
+    <button class="menu-button" aria-label="Open menu" aria-expanded="false"><span></span><span></span></button>
+  </header>
+
+  <main id="dashboard">
+    <section class="hero">
+      <div>
+        <p class="eyebrow">118th Congress · 2024 session</p>
+        <h1>Congress, <em>in context.</em></h1>
+        <p class="hero-copy">Follow votes, funding, and public positions without the spin.</p>
+      </div>
+      <form class="search" id="search-form">
+        <label for="search-input">Find a member or bill</label>
+        <div>
+          <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M21 21l-4.35-4.35m1.35-5.15a6.5 6.5 0 11-13 0 6.5 6.5 0 0113 0z"/></svg>
+          <input id="search-input" type="search" placeholder="Search name, state, or bill…">
+        </div>
+      </form>
+    </section>
+
+    <section class="stats" aria-label="Congress overview">
+      <article><strong>535</strong><span>Voting members</span></article>
+      <article><strong>8,142</strong><span>Roll call votes tracked</span></article>
+      <article><strong>$4.8B</strong><span>Campaign spending</span></article>
+      <article><strong>1,204</strong><span>Political committees</span></article>
+    </section>
+
+    <section class="content-grid">
+      <div class="column-main">
+        <div class="section-heading">
+          <div><p class="kicker">Recent activity</p><h2>Latest votes</h2></div>
+          <a href="#votes">View all votes <span>→</span></a>
+        </div>
+        <div class="vote-list" id="votes"></div>
+
+        <div class="section-heading members-heading" id="members">
+          <div><p class="kicker">Member tracker</p><h2>Key members</h2></div>
+          <button id="filter-button" class="filter-button" type="button">All chambers⌄</button>
+        </div>
+        <div class="member-grid" id="member-grid"></div>
+      </div>
+
+      <aside>
+        <section class="side-card" id="funding">
+          <div class="card-heading"><div><p class="kicker">Money watch</p><h2>Top outside spenders</h2></div></div>
+          <div class="spender-list" id="spender-list"></div>
+          <button class="outline-button" type="button">Explore all funding</button>
+        </section>
+
+        <section class="side-card position-card">
+          <p class="kicker">Position history</p>
+          <h2>Track a stance over time</h2>
+          <p>Compare public statements, cosponsorships, and votes on major issues.</p>
+          <button class="dark-button" type="button">Build a comparison</button>
+        </section>
+      </aside>
+    </section>
+  </main>
+
+  <footer>
+    <p><strong>CIVICLEDGER</strong> · Public records, clearly presented.</p>
+    <p>Demo interface · No political endorsement</p>
+  </footer>
+
+  <div class="toast" id="toast" role="status"></div>
+  <script src="app.js"></script>
+</body>
+</html>
